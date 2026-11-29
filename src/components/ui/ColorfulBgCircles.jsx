@@ -29,7 +29,7 @@ function ColorfulBgCircles({
         backgroundColor: color,
         filter: `blur(${blur}px)`,
         opacity,
-        willChange: "transform",
+        willChange: "transform, opacity",
         ...styles,
       }}
     />

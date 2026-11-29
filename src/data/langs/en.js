@@ -13,7 +13,6 @@ import kasperImg from "../../assets/projects/Kasper.png"
 import restaurantImg from "../../assets/projects/restaurant.png"
 import leonImg from "../../assets/projects/leon.png"
 import nexoraImg from "../../assets/projects/nexora.jpg"
-import nexoraVid from "../../assets/projects/nexora vid.mp4"
 
 export const en = {
   header: {
@@ -137,7 +136,6 @@ export const en = {
         id: 2,
         filter: "web-apps",
         image: nexoraImg,
-        video: nexoraVid,
         link: "",
         github: "https://github.com/youssef2006taha/Nexora-Ecommerce",
         title: "Nexora E-Commerce Platform & Dashboard",

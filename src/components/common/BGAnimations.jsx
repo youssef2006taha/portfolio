@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ColorfulBgCircles from "../ui/ColorfulBgCircles";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,11 +11,11 @@ function BGAnimations({ className = "" }) {
   const { theme } = useSelector((state) => state.ui);
   const isLight = theme === "light";
   const ballSettings = {
-    blur: isLight ? 100 : 130,
+    blur: isLight ? 52 : 64,
     opacities: {
-      ball1: isLight ? 0.45 : 0.22,
-      ball2: isLight ? 0.40 : 0.18,
-      ball3: isLight ? 0.35 : 0.16,
+      ball1: isLight ? 0.36 : 0.18,
+      ball2: isLight ? 0.32 : 0.15,
+      ball3: isLight ? 0.28 : 0.13,
     }
   };
 
@@ -24,6 +24,19 @@ function BGAnimations({ className = "" }) {
   
   const [isIdle, setIsIdle] = useState(true);
   const timerRef = useRef(null);
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.hidden) {
+        gsap.globalTimeline.pause();
+      } else {
+        gsap.globalTimeline.resume();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, []);
 
   useGSAP(() => {
     if (isScrolling) {
@@ -59,7 +72,7 @@ function BGAnimations({ className = "" }) {
           x: "-60vw", y: "70vh", scale: 1.2, duration: 17, repeat: -1, yoyo: true, ease: "power1.inOut", overwrite: "auto"
         });
         gsap.to(".ball3", {
-          x: "-3vw", y: "-4vh", scale: 1.2, duration: 4, repeat: -1, yoyo: true, ease: "power1.inOut", ease: "sine.inOut", overwrite: "auto"
+          x: "-3vw", y: "-4vh", scale: 1.2, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut", overwrite: "auto"
         });
       }
     },

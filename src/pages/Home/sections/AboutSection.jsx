@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HiOutlineRocketLaunch, HiOutlineCpuChip, HiOutlineSparkles } from 'react-icons/hi2';
 import SectionHeading from '../../../components/ui/SectionHeading';
+import { useAnimationHoverGuard } from '../../../hooks/useAnimationHoverGuard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,6 +18,12 @@ export default function AboutSection({ about }) {
   const containerRef = useRef(null);
   const cardsContainerRef = useRef(null);
   const statsContainerRef = useRef(null);
+
+  useAnimationHoverGuard(containerRef, {
+    trigger: ".about-detail-card1",
+    start: "top 100%",
+    end: "top 65%",
+  });
 
   const stats = [
     { 

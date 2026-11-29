@@ -4,6 +4,7 @@ import Tilt from 'react-parallax-tilt';
 import { FaReact, FaNodeJs } from 'react-icons/fa';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { lockSectionInteractions, unlockSectionInteractions } from '../../../hooks/useAnimationHoverGuard';
 
 import youssefImage from '../../../assets/youssef-taha.png';
 
@@ -11,17 +12,17 @@ export default function HeroSection({ hero }) {
   const containerRef = useRef(null);
 
   useGSAP(() => {
+    lockSectionInteractions(containerRef.current);
     
     const mm = gsap.matchMedia();
 
     mm.add({
       isDesktop: "(min-width: 1024px)",
       isMobile: "(max-width: 1023px)",
-    }, (context) => {
-      const { isDesktop } = context.conditions;
-
+    }, () => {
       const tl = gsap.timeline({
         defaults: { ease: 'power3.out', duration: 0.8 },
+        onComplete: () => unlockSectionInteractions(containerRef.current),
       });
       tl.fromTo(
         '.hero-text-item',
@@ -92,6 +93,10 @@ export default function HeroSection({ hero }) {
       });
 
     });
+    return () => {
+      mm.revert();
+      unlockSectionInteractions(containerRef.current);
+    };
   }, { scope: containerRef });
 
   return (
@@ -200,7 +205,7 @@ export default function HeroSection({ hero }) {
             </div>
           </Tilt>
 
-          <div className="react-badge absolute -left-10 top-8 z-20 flex items-center gap-3 rounded-2xl border border-text-light/10 bg-bg-surface/90 p-3 shadow-xl backdrop-blur-md transition-transform hover:scale-105 -rotate-z-5 sm:-left-20 md:-left-8 lg:-left-12 xl:-left-20">
+          <div className="react-badge absolute -left-10 top-8 z-20 flex items-center gap-3 rounded-2xl border border-text-light/10 bg-bg-surface/90 p-3 shadow-xl backdrop-blur-md -rotate-z-5 sm:-left-20 md:-left-8 lg:-left-12 xl:-left-20">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
               <FaReact size={22} className="text-[#61DAFB]" />
             </div>
@@ -210,7 +215,7 @@ export default function HeroSection({ hero }) {
             </div>
           </div>
 
-          <div className="nodeJs-badge absolute -right-10 bottom-8 z-20 flex items-center gap-3 rounded-2xl border border-text-light/10 bg-bg-surface/90 p-3 shadow-xl backdrop-blur-md transition-transform hover:scale-105 rotate-z-5 sm:-right-20 md:-right-8 lg:-right-12 xl:-right-20">
+          <div className="nodeJs-badge absolute -right-10 bottom-8 z-20 flex items-center gap-3 rounded-2xl border border-text-light/10 bg-bg-surface/90 p-3 shadow-xl backdrop-blur-md rotate-z-5 sm:-right-20 md:-right-8 lg:-right-12 xl:-right-20">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
               <FaNodeJs size={22} className="text-[#339933]" />
             </div>

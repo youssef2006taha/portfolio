@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSelector } from 'react-redux';
+import { useAnimationHoverGuard } from '../../../../hooks/useAnimationHoverGuard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +15,11 @@ export default function ProjectsSection({ projects }) {
   const containerRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState('all');
+
+  useAnimationHoverGuard(containerRef, {
+    start: "top 50%",
+    end: "top 20%",
+  });
 
   // filter
   const filterTabs = [
@@ -78,7 +84,8 @@ export default function ProjectsSection({ projects }) {
       });
     });
 
-  }, { scope: containerRef, dependencies: [dir, current] });
+    return () => mm.revert();
+  }, { scope: containerRef, dependencies: [dir, current, activeFilter] });
 
   return (
     <section ref={containerRef} id="projects" className="scroll-mt-10 py-15 relative">

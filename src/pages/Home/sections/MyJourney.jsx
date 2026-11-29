@@ -1,4 +1,4 @@
-import { Award, GraduationCap, BookOpen, Globe, Calendar, Play } from 'lucide-react';
+import { Award, GraduationCap, BookOpen, Globe, Calendar } from 'lucide-react';
 import SectionHeading from "../../../components/ui/SectionHeading";
 import { useSelector } from 'react-redux';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import Backbrop from '../../../components/ui/Backbrop';
+import { lockSectionInteractions, unlockSectionInteractions } from '../../../hooks/useAnimationHoverGuard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,8 +38,15 @@ function MyJourney({ journey }) {
         trigger: ".line",
         start: 'top 80%',
         toggleActions: 'play none none reverse',
+        onEnter: () => lockSectionInteractions(containerRef.current),
+        onEnterBack: () => lockSectionInteractions(containerRef.current),
+        onLeave: () => unlockSectionInteractions(containerRef.current),
+        onLeaveBack: () => unlockSectionInteractions(containerRef.current),
       }
     });
+
+    lineTl.eventCallback("onComplete", () => unlockSectionInteractions(containerRef.current));
+    lineTl.eventCallback("onReverseComplete", () => unlockSectionInteractions(containerRef.current));
 
     lineTl
       .to('.line', {
@@ -67,8 +75,15 @@ function MyJourney({ journey }) {
           trigger: card,
           start: 'top 75%',
           toggleActions: 'play none none reverse',
+          onEnter: () => lockSectionInteractions(containerRef.current),
+          onEnterBack: () => lockSectionInteractions(containerRef.current),
+          onLeave: () => unlockSectionInteractions(containerRef.current),
+          onLeaveBack: () => unlockSectionInteractions(containerRef.current),
         }
       });
+
+      tl.eventCallback("onComplete", () => unlockSectionInteractions(containerRef.current));
+      tl.eventCallback("onReverseComplete", () => unlockSectionInteractions(containerRef.current));
 
       tl.from(card.querySelectorAll('.point'), {
         scale: 0,

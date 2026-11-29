@@ -114,6 +114,12 @@ body {
   margin: 0;
 }
 
+.animation-in-progress,
+.animation-in-progress * {
+  pointer-events: none !important;
+  user-select: none;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }

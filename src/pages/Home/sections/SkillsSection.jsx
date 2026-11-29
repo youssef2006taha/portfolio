@@ -1,4 +1,5 @@
 import SectionHeading from '../../../components/ui/SectionHeading';
+import { useAnimationHoverGuard } from '../../../hooks/useAnimationHoverGuard';
 
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
@@ -31,7 +32,7 @@ import {
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 
-export const skillIcons = {
+const skillIcons = {
   // Frontend
   "HTML5": <FaHtml5 className="text-[#E34F26] w-full h-full" />,
   "CSS3": <FaCss3Alt className="text-[#1572B6] w-full h-full" />,
@@ -64,6 +65,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SkillsSection({ skills }) {
   const containerRef = useRef(null);
+
+  useAnimationHoverGuard(containerRef, {
+    start: "top 40%",
+    end: "top 0%",
+  });
   
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -87,18 +93,18 @@ export default function SkillsSection({ skills }) {
       if (isDesktop) {
         scrollTl
         .from(".mid", { 
-          y: 40,
-          x:40, 
-          opacity:0.2,
+          y: 24,
+          x:24, 
+          opacity:0.35,
           clearProps: "transform,opacity,scale"
         })
         .from(".first", {
-          y: "-105%",
+          y: "-70%",
           opacity:0,
           clearProps: "transform,opacity,scale"
         })
         .from(".last", {
-          x: "-105%",
+          x: "-70%",
           opacity:0,
           clearProps: "transform,opacity,scale"
         }, "<")
@@ -107,10 +113,10 @@ export default function SkillsSection({ skills }) {
       items.forEach((item, index) => {
         if (isDesktop) {
           gsap.to(item, {
-            x: (index % 2 === 0 ? 1 : -1) * 8,
-            y: (index % 3 === 0 ? -1 : 1) * 10,
-            rotation: (index % 2 === 0 ? 4 : -4),
-            duration: 2.2 + (index % 3) * 0.4,
+            x: (index % 2 === 0 ? 1 : -1) * 4,
+            y: (index % 3 === 0 ? -1 : 1) * 5,
+            rotation: (index % 2 === 0 ? 2 : -2),
+            duration: 4.5 + (index % 3) * 0.6,
             ease: "sine.inOut",
             repeat: -1,
             yoyo: true,
@@ -118,9 +124,9 @@ export default function SkillsSection({ skills }) {
           });
         } else {
           gsap.to(item, {
-            y: index % 2 === 0 ? -8 : 8,
-            rotation: (index % 2 === 0 ? 4 : -4),
-            duration: 2 + (index % 2) * 0.4,
+            y: index % 2 === 0 ? -4 : 4,
+            rotation: (index % 2 === 0 ? 2 : -2),
+            duration: 4 + (index % 2) * 0.5,
             ease: "sine.inOut",
             repeat: -1,
             yoyo: true,
@@ -163,7 +169,7 @@ export default function SkillsSection({ skills }) {
                   {el.items.map((skill, i) => (
                     <div
                       key={i}
-                      className="skill-item flex flex-col justify-center items-center gap-2 p-2 rounded-xl transition-transform duration-300 hover:scale-115 cursor-default will-change-transform transform-gpu"
+                      className="skill-item flex flex-col justify-center items-center gap-2 p-2 rounded-xl cursor-default will-change-transform transform-gpu"
                     >
                       <span className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center">
                         {skillIcons[skill] || <span className="text-sm font-bold text-primary">{skill[0]}</span>}
